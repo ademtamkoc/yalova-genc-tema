@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Yalova Genç Tema</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#ecfdf5;
+  --text:#064e3b;
+  --nav:#d1fae5;
+  --card:#ffffff;
+  --accent:#16a34a;
+}
+
+body.dark{
+  --bg:#022c22;
+  --text:#d1fae5;
+  --nav:#064e3b;
+  --card:#022c22;
+  --accent:#22c55e;
+}
+/* BAŞKAN ÖZEL TASARIM */
+.baskan{
+  margin:0 auto 40px auto;
+  border:2px solid #22c55e;
+  position:relative;
+  max-width:320px;
+}
+
+/* BAŞKAN FOTOĞRAFI */
+.baskan img{
+  height:320px;
+  border-radius:14px;
+}
+
+/* BAŞKAN ROZETİ */
+.rozet{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#22c55e;
+  color:#fff;
+  padding:6px 14px;
+  font-size:13px;
+  border-radius:20px;
+  font-weight:600;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  transition:.4s;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:70px 20px;
+}
+
+header img{
+  width:400px;
+  animation:pulse 2s infinite alternate;
+}
+
+@keyframes pulse{
+  from{transform:scale(1);}
+  to{transform:scale(1.05);}
+}
+
+/* NAV */
+nav{
+  position:sticky;
+  top:0;
+  background:var(--nav);
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.menu{
+  display:flex;
+  gap:20px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:750;
+}
+
+.menu-btn{
+  display:none;
+  font-size:1.6rem;
+  cursor:pointer;
+}
+
+.toggle{
+  cursor:pointer;
+}
+
+/* SECTIONS */
+section{
+  padding:80px 10%;
+}
+
+h2{
+  color:var(--accent);
+  font-size:2.3rem;
+  margin-bottom:30px;
+}
+
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:var(--card);
+  padding:25px;
+  border-radius:18px;
+  text-align:center;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card img{
+  width:100%;
+  height:550px;
+  object-fit:cover;
+  border-radius:14px;
+  margin-bottom:10px;
+}
+
+/* FOOTER */
+footer{
+  background:var(--nav);
+  padding:35px;
+  text-align:center;
+  margin-top:40px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .menu{
+    display:none;
+    flex-direction:column;
+    position:absolute;
+    top:65px;
+    right:20px;
+    background:var(--nav);
+    padding:20px;
+    border-radius:15px;
+  }
+  .menu.show{display:flex;}
+  .menu-btn{display:block;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="profil.jpg" alt="Yalova Genç Tema Logo">
+  <p>Gençlikle Doğa Arasında Güçlü Bir Bağ</p>
+</header>
+
+<nav>
+  <div class="menu-btn" onclick="menuToggle()">☰</div>
+  <div class="menu" id="menu">
+    <a href="#hakkinda">Hakkında</a>
+    <a href="#kadro">Kadro</a>
+    <a href="#isler">Yaptıklarımız</a>
+    <a href="#etkinlik">Etkinlikler</a>
+    <a href="#iletisim">İletişim</a>
+  </div>
+  <div class="toggle" onclick="themeToggle()">🌙</div>
+</nav>
+
+<section id="hakkinda">
+<h2>Hakkımızda</h2>
+<p>
+Yalova Genç Tema, çevre bilinci, sürdürülebilir yaşam ve gençlerin
+toplumsal farkındalığını artırmak amacıyla kurulmuş bir gençlik topluluğudur.Başkanımız Murat İsa Tamkoç önderliğinde hedeflerimiz  atıksız üniversite,doğa yürüyüşleri,kamplar ve bu tarz gençleri doğa ve çevre bilincini en iyi şekilde aktarmakdır
+</p>
+</section>
+
+<section id="kadro">
+<h2>Yönetim Kadrosu</h2>
+
+<h3 style="margin-bottom:20px;color:var(--accent)">Başkanlık</h3>
+<div class="card-grid">
+
+  <div class="card baskan">
+  <span class="rozet">Başkan</span>
+  <img src="murat.jpg" alt="Murat İsa Tamkoç">
+  <h3>Murat İsa Tamkoç</h3>
+  <p>Başkan</p>
+</div>
+
+
+  <div class="card">
+    <h3>Beyza Çakır</h3>
+    <p>Başkan Yardımcısı</p>
+  </div>
+
+</div>
+
+<h3 style="margin:40px 0 20px;color:var(--accent)">AR-GE Departmanı</h3>
+<div class="card-grid">
+  <div class="card"><h3>Açelya Alparslan</h3></div>
+  <div class="card"><h3>Dilek Aslan</h3></div>
+  <div class="card"><h3>Fatmanur Kerimoğlu</h3></div>
+  <div class="card"><h3>Neslihan Özdemir</h3></div>
+</div>
+
+<h3 style="margin:40px 0 20px;color:var(--accent)">Organizasyon ve Etkinlik Departmanı</h3>
+<div class="card-grid">
+  <div class="card"><h3>Gizem Deligöz</h3></div>
+  <div class="card"><h3>Perihan Ebrar Altünay</h3></div>
+  <div class="card"><h3>Yunus Emre Küçükarıcı</h3></div>
+  <div class="card"><h3>Şakira Aybar</h3></div>
+  <div class="card"><h3>Minenur Sarıoğlu</h3></div>
+</div>
+
+<h3 style="margin:40px 0 20px;color:var(--accent)">İnsan Kaynakları Departmanı</h3>
+<div class="card-grid">
+  <div class="card"><h3>Beyza Demir</h3></div>
+  <div class="card"><h3>İrem Şahin</h3></div>
+</div>
+
+<h3 style="margin:40px 0 20px;color:var(--accent)">Sosyal Medya Departmanı</h3>
+<div class="card-grid">
+  <div class="card"><h3>Ada Çoban</h3></div>
+  <div class="card"><h3>Havin Kaplan</h3></div>
+  <div class="card"><h3>Merve Eylül Kabak</h3></div>
+</div>
+
+</section>
+
+
+<section id="isler">
+<h2>Yaptığımız Çalışmalar</h2>
+<div class="card-grid">
+<div class="card"><h3>🌿 Çevre Temizliği</h3></div>
+<div class="card"><h3>🌱 Fidan Dikimi</h3></div>
+<div class="card"><h3>📚 Eğitim Seminerleri</h3></div>
+<div class="card"><h3>Sokak Hayvanlarını Koruma</h3></div>
+<div class="card"><h3>Doğa Yürüyüşleri</h3></div>
+<div class="card"><h3>Atıksız Üniversite</h3></div>
+</div>
+</section>
+
+<section id="etkinlik">
+<h2>Etkinlikler</h2>
+<div class="card-grid">
+<div class="card"><h3>Doğa Yürüyüşleri</h3></div>
+<div class="card"><h3>Doğa Seminerleri</h3></div>
+<div class="card"><h3>Doğa ve Çevre Bilinci</h3></div>
+</div>
+</section>
+
+<section id="iletisim">
+<h2>İletişim</h2>
+<p><b>Adres:</b> Yalova Merkez Kampüs</p>
+<p><b>Telefon:</b> 0538 659 2571</p>
+</section>
+
+<footer>
+© 2026 Yalova Genç Tema
+</footer>
+
+<script>
+function themeToggle(){
+  document.body.classList.toggle("dark");
+}
+function menuToggle(){
+  document.getElementById("menu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
